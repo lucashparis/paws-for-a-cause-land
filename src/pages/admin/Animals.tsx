@@ -3,13 +3,44 @@ import { useState } from 'react';
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { Edit, Plus, Search, Trash } from "lucide-react";
+import { Edit, Plus, Search, Trash, Heart } from "lucide-react";
 import { toast } from "sonner";
 import { AnimalProps } from '@/components/AnimalCard';
+import { HeroProps } from '@/components/admin/HeroForm';
 import AnimalFormDialog from '@/components/admin/AnimalFormDialog';
+import AdoptionDialog from '@/components/admin/AdoptionDialog';
+import { ExtendedAnimalProps } from '@/components/admin/AnimalForm';
+
+// Dados de exemplo para a lista de heróis (usando a estrutura da página Heroes.tsx)
+const initialHeroes: HeroProps[] = [
+  {
+    id: 1,
+    name: "Maria Silva",
+    cpf: "123.456.789-00",
+    phone: "(11) 98765-4321",
+    cep: "01.234-567",
+    city: "São Paulo",
+    uf: "SP",
+    street: "Rua das Flores",
+    number: "123",
+    image: "https://placehold.co/100x100/orange/white?text=Maria",
+  },
+  {
+    id: 2,
+    name: "João Santos",
+    cpf: "987.654.321-00",
+    phone: "(21) 91234-5678",
+    cep: "12.345-678",
+    city: "Rio de Janeiro",
+    uf: "RJ",
+    street: "Av. Principal",
+    number: "456",
+    image: "https://placehold.co/100x100/blue/white?text=João",
+  },
+];
 
 // Dados de exemplo para a lista de animais
-const initialAnimals: AnimalProps[] = [
+const initialAnimals: ExtendedAnimalProps[] = [
   { 
     id: 1, 
     name: 'Thor', 
@@ -22,6 +53,7 @@ const initialAnimals: AnimalProps[] = [
     city: 'São Paulo',
     state: 'SP',
     neutered: true,
+    adopted: false,
     history: 'Thor foi resgatado de uma situação de abandono e está procurando um novo lar.',
   },
   { 
@@ -36,6 +68,7 @@ const initialAnimals: AnimalProps[] = [
     city: 'Rio de Janeiro',
     state: 'RJ',
     neutered: false,
+    adopted: false,
     history: 'Luna é uma gatinha muito dócil e carinhosa.',
   },
   { 
@@ -83,10 +116,12 @@ const initialAnimals: AnimalProps[] = [
 ];
 
 const Animals = () => {
-  const [animals, setAnimals] = useState<AnimalProps[]>(initialAnimals);
+  const [animals, setAnimals] = useState<ExtendedAnimalProps[]>(initialAnimals);
+  const [heroes, setHeroes] = useState<HeroProps[]>(initialHeroes);
   const [searchTerm, setSearchTerm] = useState('');
   const [isFormOpen, setIsFormOpen] = useState(false);
-  const [currentAnimal, setCurrentAnimal] = useState<AnimalProps | undefined>(undefined);
+  const [isAdoptionDialogOpen, setIsAdoptionDialogOpen] = useState(false);
+  const [currentAnimal, setCurrentAnimal] = useState<ExtendedAnimalProps | undefined>(undefined);
   
   // Filtrar animais com base no termo de pesquisa
   const filteredAnimals = animals.filter(animal => 
@@ -141,6 +176,20 @@ const Animals = () => {
     setCurrentAnimal(undefined);
   };
 
+  // Função para adotar um animal
+  const handleAdopt = (animalId: number, heroId: number) => {
+    const updatedAnimals = animals.map(animal => 
+      animal.id === animalId ? { ...animal, adopted: true } : animal
+    );
+    
+    setAnimals(updatedAnimals);
+    
+    const animal = animals.find(a => a.id === animalId);
+    const hero = heroes.find(h => h.id === heroId);
+    
+    toast.success(`${animal?.name} foi adotado por ${hero?.name} com sucesso!`);
+  };
+
   // Função para calcular a idade baseada na data de nascimento
   const calculateAge = (birthDate: Date) => {
     const today = new Date();
@@ -159,9 +208,14 @@ const Animals = () => {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <h2 className="text-2xl font-bold">Gerenciamento de Animais</h2>
-        <Button onClick={handleAddNew}>
-          <Plus className="mr-2 h-4 w-4" /> Adicionar Animal
-        </Button>
+        <div className="flex gap-2">
+          <Button onClick={handleAddNew}>
+            <Plus className="mr-2 h-4 w-4" /> Adicionar Animal
+          </Button>
+          <Button variant="secondary" onClick={() => setIsAdoptionDialogOpen(true)}>
+            <Heart className="mr-2 h-4 w-4" /> Adotar
+          </Button>
+        </div>
       </div>
       
       <div className="relative">
@@ -188,6 +242,7 @@ const Animals = () => {
               <TableHead>Raça</TableHead>
               <TableHead>Cidade</TableHead>
               <TableHead>Estado</TableHead>
+              <TableHead>Status</TableHead>
               <TableHead>Ações</TableHead>
             </TableRow>
           </TableHeader>
@@ -212,6 +267,11 @@ const Animals = () => {
                   <TableCell>{animal.city}</TableCell>
                   <TableCell>{animal.state}</TableCell>
                   <TableCell>
+                    <span className={`px-2 py-1 rounded-full text-xs font-medium ${animal.adopted ? 'bg-green-100 text-green-800' : 'bg-amber-100 text-amber-800'}`}>
+                      {animal.adopted ? 'Adotado' : 'Disponível'}
+                    </span>
+                  </TableCell>
+                  <TableCell>
                     <div className="flex gap-2">
                       <Button variant="ghost" size="icon" onClick={() => handleEdit(animal.id)}>
                         <Edit className="h-4 w-4 text-blue-500" />
@@ -225,7 +285,7 @@ const Animals = () => {
               ))
             ) : (
               <TableRow>
-                <TableCell colSpan={11} className="text-center py-4 text-gray-500">
+                <TableCell colSpan={12} className="text-center py-4 text-gray-500">
                   Nenhum animal encontrado
                 </TableCell>
               </TableRow>
@@ -240,6 +300,15 @@ const Animals = () => {
         onOpenChange={setIsFormOpen}
         animal={currentAnimal}
         onSubmit={handleSaveAnimal}
+      />
+      
+      {/* Modal de adoção */}
+      <AdoptionDialog
+        open={isAdoptionDialogOpen}
+        onOpenChange={setIsAdoptionDialogOpen}
+        animals={animals}
+        heroes={heroes}
+        onAdopt={handleAdopt}
       />
     </div>
   );

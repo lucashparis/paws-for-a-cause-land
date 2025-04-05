@@ -5,13 +5,12 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import AnimalForm from "./AnimalForm";
-import { AnimalProps } from "@/components/AnimalCard";
+import AnimalForm, { ExtendedAnimalProps } from "./AnimalForm";
 
 interface AnimalFormDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  animal?: AnimalProps;
+  animal?: ExtendedAnimalProps;
   onSubmit: (data: any) => void;
 }
 

@@ -34,11 +34,24 @@ import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 import { AnimalProps } from "@/components/AnimalCard";
 
+// Extend AnimalProps for the form
+export interface ExtendedAnimalProps extends AnimalProps {
+  birth_date?: Date;
+  shelter_entry_date?: Date;
+  history?: string;
+  breed?: string;
+  city?: string;
+  state?: string;
+  neutered?: boolean;
+  adopted?: boolean;
+}
+
 // Schema de validação para o formulário
 const animalFormSchema = z.object({
   name: z.string().min(1, "Nome é obrigatório"),
   history: z.string().optional(),
   neutered: z.boolean().default(false),
+  adopted: z.boolean().default(false),
   birth_date: z.date().optional(),
   gender: z.string().min(1, "Gênero é obrigatório"),
   size: z.string().min(1, "Tamanho é obrigatório"),
@@ -53,7 +66,7 @@ const animalFormSchema = z.object({
 type AnimalFormValues = z.infer<typeof animalFormSchema>;
 
 interface AnimalFormProps {
-  initialData?: AnimalProps;
+  initialData?: ExtendedAnimalProps;
   onSubmit: (data: AnimalFormValues) => void;
   onCancel: () => void;
 }
@@ -71,6 +84,7 @@ const AnimalForm = ({ initialData, onSubmit, onCancel }: AnimalFormProps) => {
           name: initialData.name,
           history: initialData.history || "",
           neutered: initialData.neutered || false,
+          adopted: initialData.adopted || false,
           birth_date: initialData.birth_date
             ? new Date(initialData.birth_date)
             : undefined,
@@ -89,6 +103,7 @@ const AnimalForm = ({ initialData, onSubmit, onCancel }: AnimalFormProps) => {
           name: "",
           history: "",
           neutered: false,
+          adopted: false,
           gender: "",
           size: "",
           photo_url: "",
@@ -451,6 +466,25 @@ const AnimalForm = ({ initialData, onSubmit, onCancel }: AnimalFormProps) => {
               </FormControl>
               <div className="space-y-1 leading-none">
                 <FormLabel>Castrado</FormLabel>
+              </div>
+            </FormItem>
+          )}
+        />
+
+        {/* Adotado */}
+        <FormField
+          control={form.control}
+          name="adopted"
+          render={({ field }) => (
+            <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md border p-4">
+              <FormControl>
+                <Checkbox
+                  checked={field.value}
+                  onCheckedChange={field.onChange}
+                />
+              </FormControl>
+              <div className="space-y-1 leading-none">
+                <FormLabel>Adotado</FormLabel>
               </div>
             </FormItem>
           )}
