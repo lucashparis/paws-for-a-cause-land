@@ -2,15 +2,10 @@
 import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
 import { Button } from "@/components/ui/button";
-import { Plus, Pencil, Trash2 } from "lucide-react";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
+import { Input } from "@/components/ui/input";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Edit, Plus, Search, Trash } from "lucide-react";
+import { toast } from "sonner";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -65,6 +60,13 @@ const Supporters = () => {
   const [selectedSupporter, setSelectedSupporter] = useState<SupporterProps | undefined>(undefined);
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [supporterToDelete, setSupporterToDelete] = useState<SupporterProps | null>(null);
+  const [searchTerm, setSearchTerm] = useState('');
+
+  // Filtrar apoiadores com base no termo de pesquisa
+  const filteredSupporters = supporters.filter(supporter => 
+    supporter.name.toLowerCase().includes(searchTerm.toLowerCase()) || 
+    supporter.description.toLowerCase().includes(searchTerm.toLowerCase())
+  );
 
   // Função para adicionar ou atualizar um apoiador
   const handleSubmit = (data: SupporterFormValues) => {
@@ -85,7 +87,9 @@ const Supporters = () => {
       // Adicionar novo apoiador
       const newSupporter: SupporterProps = {
         id: Date.now(), // ID temporário
-        ...data,
+        name: data.name,
+        description: data.description,
+        image: data.image || "",
       };
       setSupporters((prev) => [...prev, newSupporter]);
       toast({
@@ -126,8 +130,8 @@ const Supporters = () => {
 
   return (
     <div className="space-y-6">
-      <div className="flex justify-between items-center">
-        <h2 className="text-2xl font-bold">Apoiadores</h2>
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+        <h2 className="text-2xl font-bold">Gerenciamento de Apoiadores</h2>
         <Button onClick={() => {
           setSelectedSupporter(undefined);
           setFormDialogOpen(true);
@@ -137,14 +141,24 @@ const Supporters = () => {
         </Button>
       </div>
 
-      {supporters.length === 0 ? (
+      <div className="relative">
+        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" />
+        <Input
+          placeholder="Pesquisar por nome ou descrição..."
+          className="pl-10"
+          value={searchTerm}
+          onChange={(e) => setSearchTerm(e.target.value)}
+        />
+      </div>
+
+      {filteredSupporters.length === 0 ? (
         <div className="text-center py-10 border rounded-md bg-muted/50">
           <p className="text-muted-foreground">
             Nenhum apoiador cadastrado. Clique em "Adicionar Apoiador" para começar.
           </p>
         </div>
       ) : (
-        <div className="border rounded-md overflow-hidden">
+        <div className="bg-white rounded-xl shadow-md overflow-hidden">
           <Table>
             <TableHeader>
               <TableRow>
@@ -152,40 +166,31 @@ const Supporters = () => {
                 <TableHead className="w-[200px]">Imagem</TableHead>
                 <TableHead>Nome</TableHead>
                 <TableHead className="w-[300px]">Descrição</TableHead>
-                <TableHead className="w-[150px] text-right">Ações</TableHead>
+                <TableHead className="w-[120px] text-right">Ações</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
-              {supporters.map((supporter) => (
+              {filteredSupporters.map((supporter) => (
                 <TableRow key={supporter.id}>
                   <TableCell className="font-medium">{supporter.id}</TableCell>
                   <TableCell>
                     <img 
                       src={supporter.image} 
                       alt={supporter.name}
-                      className="h-12 object-contain"
+                      className="h-10 w-10 object-contain rounded-md"
                     />
                   </TableCell>
                   <TableCell className="font-medium">{supporter.name}</TableCell>
                   <TableCell className="truncate max-w-[300px]">
                     {supporter.description}
                   </TableCell>
-                  <TableCell className="text-right">
-                    <div className="flex justify-end gap-2">
-                      <Button
-                        variant="outline"
-                        size="icon"
-                        onClick={() => handleEdit(supporter)}
-                      >
-                        <Pencil className="h-4 w-4" />
+                  <TableCell>
+                    <div className="flex gap-2 justify-end">
+                      <Button variant="ghost" size="icon" onClick={() => handleEdit(supporter)}>
+                        <Edit className="h-4 w-4 text-blue-500" />
                       </Button>
-                      <Button
-                        variant="outline"
-                        size="icon"
-                        className="text-destructive hover:text-destructive"
-                        onClick={() => handleDeleteClick(supporter)}
-                      >
-                        <Trash2 className="h-4 w-4" />
+                      <Button variant="ghost" size="icon" onClick={() => handleDeleteClick(supporter)}>
+                        <Trash className="h-4 w-4 text-red-500" />
                       </Button>
                     </div>
                   </TableCell>
