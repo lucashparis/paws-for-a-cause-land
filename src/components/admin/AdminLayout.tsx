@@ -13,7 +13,7 @@ import {
   SidebarTrigger
 } from "@/components/ui/sidebar";
 import { Button } from "@/components/ui/button";
-import { Heart, LayoutDashboard, LogOut, Cat, UsersRound } from "lucide-react";
+import { Heart, LayoutDashboard, LogOut, Cat, UsersRound, ShieldCheck } from "lucide-react";
 import { toast } from "sonner";
 
 const AdminLayout = () => {
@@ -70,6 +70,19 @@ const AdminLayout = () => {
                   >
                     <Cat className="mr-2 h-5 w-5" />
                     <span>Animais</span>
+                  </Button>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+
+              <SidebarMenuItem>
+                <SidebarMenuButton asChild tooltip="Heróis">
+                  <Button
+                    variant="ghost"
+                    className="w-full justify-start"
+                    onClick={() => navigate("/admin/heroes")}
+                  >
+                    <ShieldCheck className="mr-2 h-5 w-5" />
+                    <span>Heróis</span>
                   </Button>
                 </SidebarMenuButton>
               </SidebarMenuItem>

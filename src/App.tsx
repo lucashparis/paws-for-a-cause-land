@@ -13,6 +13,7 @@ import AdminLayout from "./components/admin/AdminLayout";
 import Dashboard from "./pages/admin/Dashboard";
 import Animals from "./pages/admin/Animals";
 import Supporters from "./pages/admin/Supporters";
+import Heroes from "./pages/admin/Heroes";
 
 const queryClient = new QueryClient();
 
@@ -31,6 +32,7 @@ const App = () => (
             <Route path="dashboard" element={<Dashboard />} />
             <Route path="animals" element={<Animals />} />
             <Route path="supporters" element={<Supporters />} />
+            <Route path="heroes" element={<Heroes />} />
           </Route>
           
           {/* Rota 404 */}
