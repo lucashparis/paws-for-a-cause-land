@@ -13,7 +13,7 @@ import {
   SidebarTrigger
 } from "@/components/ui/sidebar";
 import { Button } from "@/components/ui/button";
-import { Heart, LayoutDashboard, LogOut, Paw } from "lucide-react";
+import { Heart, LayoutDashboard, LogOut, Cat } from "lucide-react";
 import { toast } from "sonner";
 
 const AdminLayout = () => {
@@ -68,7 +68,7 @@ const AdminLayout = () => {
                     className="w-full justify-start"
                     onClick={() => navigate("/admin/animals")}
                   >
-                    <Paw className="mr-2 h-5 w-5" />
+                    <Cat className="mr-2 h-5 w-5" />
                     <span>Animais</span>
                   </Button>
                 </SidebarMenuButton>
