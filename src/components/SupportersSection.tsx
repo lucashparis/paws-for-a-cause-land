@@ -5,32 +5,32 @@ const supporters = [
   {
     id: 1,
     name: "PetShop Feliz",
-    logo: "https://placehold.co/200x100/orange/white?text=PetShop+Feliz",
-    type: "Parceiro Gold"
+    image: "https://placehold.co/200x100/orange/white?text=PetShop+Feliz",
+    description: "Loja de produtos para animais de estimação",
   },
   {
     id: 2,
     name: "Clínica Vet Amigos",
-    logo: "https://placehold.co/200x100/skyblue/white?text=VetAmigos",
-    type: "Parceiro Silver"
+    image: "https://placehold.co/200x100/skyblue/white?text=VetAmigos",
+    description: "Clínica veterinária com atendimento 24h",
   },
   {
     id: 3,
     name: "Ração Premium",
-    logo: "https://placehold.co/200x100/green/white?text=Ração+Premium",
-    type: "Parceiro Bronze"
+    image: "https://placehold.co/200x100/green/white?text=Ração+Premium",
+    description: "Fornecedor de alimentos de alta qualidade para pets",
   },
   {
     id: 4,
     name: "Acessórios Pet",
-    logo: "https://placehold.co/200x100/purple/white?text=Acessórios+Pet",
-    type: "Parceiro Bronze"
+    image: "https://placehold.co/200x100/purple/white?text=Acessórios+Pet",
+    description: "Produtos e acessórios para o bem-estar dos animais",
   },
   {
     id: 5,
     name: "Farmácia Animal",
-    logo: "https://placehold.co/200x100/red/white?text=Farmácia+Animal",
-    type: "Parceiro Silver"
+    image: "https://placehold.co/200x100/red/white?text=Farmácia+Animal",
+    description: "Medicamentos e produtos para saúde animal",
   },
 ];
 
@@ -49,12 +49,12 @@ const SupportersSection = () => {
               <CardContent className="p-0">
                 <div className="p-6 flex flex-col items-center">
                   <img 
-                    src={supporter.logo} 
+                    src={supporter.image} 
                     alt={supporter.name}
                     className="h-16 object-contain mb-4"
                   />
                   <h3 className="font-semibold text-lg">{supporter.name}</h3>
-                  <p className="text-sm text-gray-500">{supporter.type}</p>
+                  <p className="text-sm text-gray-500 text-center mt-2">{supporter.description}</p>
                 </div>
               </CardContent>
             </Card>
