@@ -1,5 +1,6 @@
 
 import React from "react";
+// Import MUI components individually to avoid bundling issues
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import Button from "@mui/material/Button";
