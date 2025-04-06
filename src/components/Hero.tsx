@@ -1,5 +1,11 @@
 
-import { Box, Typography, Button as MuiButton, Container, Grid, Paper } from "@mui/material";
+import React from "react";
+import Box from "@mui/material/Box";
+import Typography from "@mui/material/Typography";
+import Button from "@mui/material/Button";
+import Container from "@mui/material/Container";
+import Grid from "@mui/material/Grid";
+import Paper from "@mui/material/Paper";
 
 const Hero = () => {
   return (
@@ -40,7 +46,7 @@ const Hero = () => {
               </Typography>
               
               <Box sx={{ display: 'flex', gap: 2, mt: 4 }}>
-                <MuiButton 
+                <Button 
                   variant="contained" 
                   size="large"
                   sx={{ 
@@ -52,8 +58,8 @@ const Hero = () => {
                   }}
                 >
                   Adote Agora
-                </MuiButton>
-                <MuiButton 
+                </Button>
+                <Button 
                   variant="outlined" 
                   size="large"
                   sx={{ 
@@ -69,7 +75,7 @@ const Hero = () => {
                   }}
                 >
                   Saiba Mais
-                </MuiButton>
+                </Button>
               </Box>
             </Box>
           </Grid>

@@ -1,16 +1,14 @@
 
-import { useState } from "react";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import { 
-  Card, 
-  CardMedia, 
-  CardContent, 
-  Typography, 
-  Button as MuiButton, 
-  Chip,
-  IconButton,
-  Box
-} from "@mui/material";
+import Card from "@mui/material/Card";
+import CardMedia from "@mui/material/CardMedia";
+import CardContent from "@mui/material/CardContent";
+import Typography from "@mui/material/Typography";
+import Button from "@mui/material/Button";
+import Chip from "@mui/material/Chip";
+import IconButton from "@mui/material/IconButton";
+import Box from "@mui/material/Box";
 import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
 import FavoriteIcon from "@mui/icons-material/Favorite";
 
@@ -118,7 +116,7 @@ const AnimalCard = ({ animal }: { animal: AnimalProps }) => {
           />
         </Box>
         <Link to={`/animal/${animal.id}`} style={{ textDecoration: "none" }}>
-          <MuiButton 
+          <Button 
             variant="contained" 
             fullWidth
             sx={{ 
@@ -129,7 +127,7 @@ const AnimalCard = ({ animal }: { animal: AnimalProps }) => {
             }}
           >
             Conhecer
-          </MuiButton>
+          </Button>
         </Link>
       </CardContent>
     </Card>
