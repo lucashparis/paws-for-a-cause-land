@@ -1,8 +1,18 @@
 
-import { Heart } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { 
+  Card, 
+  CardMedia, 
+  CardContent, 
+  Typography, 
+  Button as MuiButton, 
+  Chip,
+  IconButton,
+  Box
+} from "@mui/material";
+import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
+import FavoriteIcon from "@mui/icons-material/Favorite";
 
 export interface AnimalProps {
   id: number;
@@ -34,46 +44,95 @@ const AnimalCard = ({ animal }: { animal: AnimalProps }) => {
   };
 
   return (
-    <div className="bg-white rounded-xl overflow-hidden shadow-md hover-scale">
-      <div className="relative">
-        <img 
-          src={imageError ? getDefaultImage() : animal.image} 
+    <Card 
+      sx={{ 
+        borderRadius: 2, 
+        overflow: "hidden", 
+        boxShadow: 3,
+        transition: "transform 0.2s",
+        "&:hover": {
+          transform: "scale(1.03)"
+        }
+      }}
+    >
+      <Box sx={{ position: "relative" }}>
+        <CardMedia
+          component="img"
+          height="192"
+          image={imageError ? getDefaultImage() : animal.image}
           alt={animal.name}
-          className="w-full h-48 object-cover"
           onError={() => setImageError(true)}
+          sx={{ objectFit: "cover" }}
         />
-        <button 
+        <IconButton
           onClick={toggleLike}
-          className="absolute top-3 right-3 p-2 rounded-full bg-white/80 hover:bg-white"
+          sx={{
+            position: "absolute",
+            top: 8,
+            right: 8,
+            backgroundColor: "rgba(255, 255, 255, 0.8)",
+            "&:hover": {
+              backgroundColor: "rgba(255, 255, 255, 1)",
+            },
+          }}
+          size="small"
         >
-          <Heart 
-            className={`w-5 h-5 ${liked ? 'fill-red-500 text-red-500' : 'text-gray-400'}`} 
+          {liked ? (
+            <FavoriteIcon sx={{ color: "red" }} />
+          ) : (
+            <FavoriteBorderIcon sx={{ color: "gray" }} />
+          )}
+        </IconButton>
+      </Box>
+      <CardContent>
+        <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", mb: 1 }}>
+          <Typography variant="h6" component="h3">{animal.name}</Typography>
+          <Chip 
+            label={animal.type}
+            size="small"
+            sx={{ 
+              backgroundColor: "rgba(255, 152, 0, 0.1)",
+              color: "orange",
+              fontWeight: 500
+            }}
           />
-        </button>
-      </div>
-      <div className="p-4">
-        <div className="flex justify-between items-center mb-2">
-          <h3 className="font-bold text-lg">{animal.name}</h3>
-          <span className="bg-orange-100 text-orange-600 text-xs px-2 py-1 rounded-full">
-            {animal.type}
-          </span>
-        </div>
-        <div className="flex flex-wrap gap-2 mb-4">
-          <span className="bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded-full">
-            {animal.age}
-          </span>
-          <span className="bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded-full">
-            {animal.gender}
-          </span>
-          <span className="bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded-full">
-            {animal.size}
-          </span>
-        </div>
-        <Link to={`/animal/${animal.id}`}>
-          <Button className="w-full">Conhecer</Button>
+        </Box>
+        <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1, mb: 2 }}>
+          <Chip 
+            label={animal.age}
+            size="small"
+            variant="outlined"
+            sx={{ backgroundColor: "rgba(0, 0, 0, 0.05)" }}
+          />
+          <Chip 
+            label={animal.gender}
+            size="small"
+            variant="outlined"
+            sx={{ backgroundColor: "rgba(0, 0, 0, 0.05)" }}
+          />
+          <Chip 
+            label={animal.size}
+            size="small"
+            variant="outlined"
+            sx={{ backgroundColor: "rgba(0, 0, 0, 0.05)" }}
+          />
+        </Box>
+        <Link to={`/animal/${animal.id}`} style={{ textDecoration: "none" }}>
+          <MuiButton 
+            variant="contained" 
+            fullWidth
+            sx={{ 
+              backgroundColor: "#f97316", 
+              "&:hover": {
+                backgroundColor: "#ea580c"
+              }
+            }}
+          >
+            Conhecer
+          </MuiButton>
         </Link>
-      </div>
-    </div>
+      </CardContent>
+    </Card>
   );
 };
 

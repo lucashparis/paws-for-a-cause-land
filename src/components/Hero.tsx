@@ -1,61 +1,239 @@
 
-import { Button } from "@/components/ui/button";
+import { Box, Typography, Button as MuiButton, Container, Grid, Paper } from "@mui/material";
 
 const Hero = () => {
   return (
-    <section id="home" className="py-16 md:py-24 bg-gradient-to-b from-white to-orange-50">
-      <div className="container mx-auto px-4">
-        <div className="flex flex-col md:flex-row items-center gap-8">
-          <div className="md:w-1/2 space-y-6">
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-800">
-              Ajude a transformar <span className="text-orange-500">vidas</span>
-            </h1>
-            <p className="text-lg text-gray-600 max-w-lg">
-              Adote um amigo de quatro patas e faça a diferença. Centenas de animais estão esperando por um lar amoroso.
-            </p>
-            <div className="flex gap-4 pt-4">
-              <Button className="bg-orange-500 hover:bg-orange-600 text-lg px-8 py-6">Adote Agora</Button>
-              <Button variant="outline" className="border-orange-500 text-orange-500 hover:text-orange-600 hover:border-orange-600 text-lg px-8 py-6">
-                Saiba Mais
-              </Button>
-            </div>
-          </div>
-          <div className="md:w-1/2 mt-10 md:mt-0">
-            <div className="relative">
-              <div className="bg-orange-500 rounded-full w-72 h-72 md:w-96 md:h-96 absolute -top-6 -left-6 opacity-10"></div>
-              <img 
-                src="https://source.unsplash.com/photo-1582562124811-c09040d0a901" 
-                alt="Kitten looking for home" 
-                className="w-full h-auto rounded-2xl relative z-10 shadow-lg"
+    <Box 
+      component="section" 
+      id="home" 
+      sx={{ 
+        py: { xs: 8, md: 12 }, 
+        background: "linear-gradient(to bottom, #ffffff, #fff8f0)" 
+      }}
+    >
+      <Container maxWidth="lg">
+        <Grid container spacing={4} alignItems="center">
+          <Grid item xs={12} md={6}>
+            <Box sx={{ mb: 3 }}>
+              <Typography 
+                variant="h2" 
+                component="h1" 
+                sx={{ 
+                  fontWeight: 700, 
+                  fontSize: { xs: '2.5rem', md: '3rem', lg: '3.5rem' },
+                  color: "#1f2937"
+                }}
+              >
+                Ajude a transformar <Box component="span" sx={{ color: "#f97316" }}>vidas</Box>
+              </Typography>
+              
+              <Typography 
+                variant="body1" 
+                sx={{ 
+                  mt: 3, 
+                  fontSize: '1.125rem', 
+                  color: "#4b5563",
+                  maxWidth: "32rem"
+                }}
+              >
+                Adote um amigo de quatro patas e faça a diferença. Centenas de animais estão esperando por um lar amoroso.
+              </Typography>
+              
+              <Box sx={{ display: 'flex', gap: 2, mt: 4 }}>
+                <MuiButton 
+                  variant="contained" 
+                  size="large"
+                  sx={{ 
+                    bgcolor: '#f97316', 
+                    px: 4, 
+                    py: 1.5,
+                    fontSize: '1.125rem',
+                    '&:hover': { bgcolor: '#ea580c' } 
+                  }}
+                >
+                  Adote Agora
+                </MuiButton>
+                <MuiButton 
+                  variant="outlined" 
+                  size="large"
+                  sx={{ 
+                    borderColor: '#f97316', 
+                    color: '#f97316', 
+                    px: 4, 
+                    py: 1.5,
+                    fontSize: '1.125rem',
+                    '&:hover': { 
+                      borderColor: '#ea580c',
+                      color: '#ea580c' 
+                    } 
+                  }}
+                >
+                  Saiba Mais
+                </MuiButton>
+              </Box>
+            </Box>
+          </Grid>
+          
+          <Grid item xs={12} md={6}>
+            <Box sx={{ position: 'relative' }}>
+              <Box 
+                sx={{ 
+                  position: 'absolute',
+                  width: { xs: '18rem', md: '24rem' },
+                  height: { xs: '18rem', md: '24rem' },
+                  borderRadius: '50%',
+                  bgcolor: '#f97316',
+                  opacity: 0.1,
+                  top: '-1.5rem',
+                  left: '-1.5rem',
+                  zIndex: 0
+                }}
               />
-              <div className="absolute -bottom-4 -right-4 bg-white rounded-lg shadow-lg p-4 z-20">
-                <p className="font-bold text-orange-500 text-lg">150+ Animais</p>
-                <p className="text-gray-600">Esperando um lar</p>
-              </div>
-            </div>
-          </div>
-        </div>
+              <Box
+                component="img"
+                src="https://source.unsplash.com/photo-1582562124811-c09040d0a901"
+                alt="Kitten looking for home"
+                sx={{
+                  width: '100%',
+                  height: 'auto',
+                  borderRadius: '1rem',
+                  position: 'relative',
+                  zIndex: 1,
+                  boxShadow: 3
+                }}
+              />
+              <Paper
+                elevation={4}
+                sx={{
+                  position: 'absolute',
+                  bottom: '-1rem',
+                  right: '-1rem',
+                  p: 2,
+                  zIndex: 2,
+                  borderRadius: 2
+                }}
+              >
+                <Typography 
+                  variant="h6" 
+                  sx={{ 
+                    color: '#f97316', 
+                    fontWeight: 'bold' 
+                  }}
+                >
+                  150+ Animais
+                </Typography>
+                <Typography variant="body2" sx={{ color: '#4b5563' }}>
+                  Esperando um lar
+                </Typography>
+              </Paper>
+            </Box>
+          </Grid>
+        </Grid>
         
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-20">
-          <div className="bg-white p-6 rounded-xl shadow-md text-center">
-            <h3 className="text-3xl md:text-4xl font-bold text-orange-500">250+</h3>
-            <p className="text-gray-600 mt-2">Adoções realizadas</p>
-          </div>
-          <div className="bg-white p-6 rounded-xl shadow-md text-center">
-            <h3 className="text-3xl md:text-4xl font-bold text-orange-500">15+</h3>
-            <p className="text-gray-600 mt-2">Parceiros</p>
-          </div>
-          <div className="bg-white p-6 rounded-xl shadow-md text-center">
-            <h3 className="text-3xl md:text-4xl font-bold text-orange-500">50+</h3>
-            <p className="text-gray-600 mt-2">Voluntários</p>
-          </div>
-          <div className="bg-white p-6 rounded-xl shadow-md text-center">
-            <h3 className="text-3xl md:text-4xl font-bold text-orange-500">100%</h3>
-            <p className="text-gray-600 mt-2">Dedicação</p>
-          </div>
-        </div>
-      </div>
-    </section>
+        <Grid 
+          container 
+          spacing={3} 
+          sx={{ mt: 10 }}
+        >
+          <Grid item xs={6} md={3}>
+            <Paper
+              elevation={2}
+              sx={{
+                p: 3,
+                borderRadius: 2,
+                textAlign: 'center'
+              }}
+            >
+              <Typography 
+                variant="h3" 
+                component="h3" 
+                sx={{ 
+                  fontWeight: 'bold', 
+                  color: '#f97316' 
+                }}
+              >
+                250+
+              </Typography>
+              <Typography variant="body1" sx={{ color: '#4b5563', mt: 1 }}>
+                Adoções realizadas
+              </Typography>
+            </Paper>
+          </Grid>
+          <Grid item xs={6} md={3}>
+            <Paper
+              elevation={2}
+              sx={{
+                p: 3,
+                borderRadius: 2,
+                textAlign: 'center'
+              }}
+            >
+              <Typography 
+                variant="h3" 
+                component="h3" 
+                sx={{ 
+                  fontWeight: 'bold', 
+                  color: '#f97316' 
+                }}
+              >
+                15+
+              </Typography>
+              <Typography variant="body1" sx={{ color: '#4b5563', mt: 1 }}>
+                Parceiros
+              </Typography>
+            </Paper>
+          </Grid>
+          <Grid item xs={6} md={3}>
+            <Paper
+              elevation={2}
+              sx={{
+                p: 3,
+                borderRadius: 2,
+                textAlign: 'center'
+              }}
+            >
+              <Typography 
+                variant="h3" 
+                component="h3" 
+                sx={{ 
+                  fontWeight: 'bold', 
+                  color: '#f97316' 
+                }}
+              >
+                50+
+              </Typography>
+              <Typography variant="body1" sx={{ color: '#4b5563', mt: 1 }}>
+                Voluntários
+              </Typography>
+            </Paper>
+          </Grid>
+          <Grid item xs={6} md={3}>
+            <Paper
+              elevation={2}
+              sx={{
+                p: 3,
+                borderRadius: 2,
+                textAlign: 'center'
+              }}
+            >
+              <Typography 
+                variant="h3" 
+                component="h3" 
+                sx={{ 
+                  fontWeight: 'bold', 
+                  color: '#f97316' 
+                }}
+              >
+                100%
+              </Typography>
+              <Typography variant="body1" sx={{ color: '#4b5563', mt: 1 }}>
+                Dedicação
+              </Typography>
+            </Paper>
+          </Grid>
+        </Grid>
+      </Container>
+    </Box>
   );
 };
 
