@@ -2,6 +2,7 @@
 import { Heart } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
+import { Link } from "react-router-dom";
 
 export interface AnimalProps {
   id: number;
@@ -55,7 +56,9 @@ const AnimalCard = ({ animal }: { animal: AnimalProps }) => {
             {animal.size}
           </span>
         </div>
-        <Button className="w-full">Conhecer</Button>
+        <Link to={`/animal/${animal.id}`}>
+          <Button className="w-full">Conhecer</Button>
+        </Link>
       </div>
     </div>
   );

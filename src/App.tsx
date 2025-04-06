@@ -5,6 +5,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
+import AnimalDetail from "./pages/AnimalDetail";
 import NotFound from "./pages/NotFound";
 
 // Páginas de administração
@@ -25,6 +26,7 @@ const App = () => (
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Index />} />
+          <Route path="/animal/:id" element={<AnimalDetail />} />
           
           {/* Rotas de administração */}
           <Route path="/admin/login" element={<Login />} />
