@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Check, Filter, Search } from "lucide-react";
 import AnimalCard, { AnimalProps } from "./AnimalCard";
 
-// Sample animal data 
+// Sample animal data with fixed images
 const animalsData: AnimalProps[] = [
   {
     id: 1,
@@ -14,7 +14,7 @@ const animalsData: AnimalProps[] = [
     age: "2 anos",
     gender: "Fêmea",
     size: "Pequeno",
-    image: "https://source.unsplash.com/photo-1541781774459-bb2af2f05b55"
+    image: "https://source.unsplash.com/photo-1573865526739-10659fec78a5"
   },
   {
     id: 2,
@@ -50,7 +50,7 @@ const animalsData: AnimalProps[] = [
     age: "4 anos",
     gender: "Macho",
     size: "Médio",
-    image: "https://source.unsplash.com/photo-1573865526739-10659fec78a5"
+    image: "https://source.unsplash.com/photo-1541781774459-bb2af2f05b55"
   },
   {
     id: 6,
@@ -60,6 +60,42 @@ const animalsData: AnimalProps[] = [
     gender: "Fêmea",
     size: "Pequeno",
     image: "https://source.unsplash.com/photo-1583512603805-3cc6b41f3edb"
+  },
+  {
+    id: 7,
+    name: "Oliver",
+    type: "Gato",
+    age: "3 anos",
+    gender: "Macho",
+    size: "Médio",
+    image: "https://source.unsplash.com/photo-1514888286974-6c03e2ca1dba"
+  },
+  {
+    id: 8,
+    name: "Bailey",
+    type: "Cachorro",
+    age: "4 anos",
+    gender: "Fêmea",
+    size: "Grande",
+    image: "https://source.unsplash.com/photo-1561037404-61cd46aa615b"
+  },
+  {
+    id: 9,
+    name: "Charlie",
+    type: "Gato",
+    age: "2 anos",
+    gender: "Macho",
+    size: "Pequeno",
+    image: "https://source.unsplash.com/photo-1494256997604-768d1f608cac"
+  },
+  {
+    id: 10,
+    name: "Lucy",
+    type: "Cachorro",
+    age: "6 anos",
+    gender: "Fêmea",
+    size: "Médio",
+    image: "https://source.unsplash.com/photo-1575859431774-2e57ed632664"
   }
 ];
 
@@ -72,6 +108,7 @@ const AnimalsSection = () => {
     size: "all"
   });
   const [showFilters, setShowFilters] = useState(false);
+  const [displayLimit, setDisplayLimit] = useState(6);
 
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setSearchTerm(e.target.value);
@@ -86,6 +123,10 @@ const AnimalsSection = () => {
 
   const toggleFilters = () => {
     setShowFilters(!showFilters);
+  };
+
+  const loadMoreAnimals = () => {
+    setDisplayLimit(prevLimit => prevLimit + 6);
   };
 
   const filteredAnimals = animalsData.filter(animal => {
@@ -103,6 +144,10 @@ const AnimalsSection = () => {
     
     return matchesSearch && matchesType && matchesGender && matchesAge && matchesSize;
   });
+
+  // Limit the animals to display based on the current limit
+  const displayedAnimals = filteredAnimals.slice(0, displayLimit);
+  const hasMoreAnimals = displayedAnimals.length < filteredAnimals.length;
 
   return (
     <section id="animals" className="py-16 bg-gray-50">
@@ -240,8 +285,8 @@ const AnimalsSection = () => {
         </div>
         
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-6">
-          {filteredAnimals.length > 0 ? (
-            filteredAnimals.map(animal => (
+          {displayedAnimals.length > 0 ? (
+            displayedAnimals.map(animal => (
               <AnimalCard key={animal.id} animal={animal} />
             ))
           ) : (
@@ -251,12 +296,17 @@ const AnimalsSection = () => {
           )}
         </div>
         
-        {/* View more button - could be connected to pagination in a real app */}
-        <div className="text-center mt-10">
-          <Button variant="outline" className="border-orange-500 text-orange-500 hover:text-orange-600 hover:border-orange-600">
-            Ver Mais Animais
-          </Button>
-        </div>
+        {hasMoreAnimals && (
+          <div className="text-center mt-10">
+            <Button 
+              onClick={loadMoreAnimals}
+              variant="outline" 
+              className="border-orange-500 text-orange-500 hover:text-orange-600 hover:border-orange-600"
+            >
+              Ver Mais Animais
+            </Button>
+          </div>
+        )}
       </div>
     </section>
   );

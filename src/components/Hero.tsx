@@ -24,7 +24,7 @@ const Hero = () => {
             <div className="relative">
               <div className="bg-orange-500 rounded-full w-72 h-72 md:w-96 md:h-96 absolute -top-6 -left-6 opacity-10"></div>
               <img 
-                src="https://source.unsplash.com/photo-1535268647677-300dbf3d78d1" 
+                src="https://source.unsplash.com/photo-1582562124811-c09040d0a901" 
                 alt="Kitten looking for home" 
                 className="w-full h-auto rounded-2xl relative z-10 shadow-lg"
               />

@@ -16,18 +16,31 @@ export interface AnimalProps {
 
 const AnimalCard = ({ animal }: { animal: AnimalProps }) => {
   const [liked, setLiked] = useState(false);
+  const [imageError, setImageError] = useState(false);
   
   const toggleLike = () => {
     setLiked(!liked);
+  };
+
+  // Default images by animal type
+  const getDefaultImage = () => {
+    if (animal.type.toLowerCase() === "gato") {
+      return "https://source.unsplash.com/photo-1573865526739-10659fec78a5";
+    } else if (animal.type.toLowerCase() === "cachorro") {
+      return "https://source.unsplash.com/photo-1583512603805-3cc6b41f3edb";
+    } else {
+      return "https://source.unsplash.com/photo-1517022812141-23620dba5c23";
+    }
   };
 
   return (
     <div className="bg-white rounded-xl overflow-hidden shadow-md hover-scale">
       <div className="relative">
         <img 
-          src={animal.image} 
+          src={imageError ? getDefaultImage() : animal.image} 
           alt={animal.name}
           className="w-full h-48 object-cover"
+          onError={() => setImageError(true)}
         />
         <button 
           onClick={toggleLike}
