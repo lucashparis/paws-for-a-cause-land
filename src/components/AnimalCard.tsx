@@ -1,17 +1,10 @@
 
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-// Import MUI components individually to avoid bundling issues
-import Card from "@mui/material/Card";
-import CardMedia from "@mui/material/CardMedia";
-import CardContent from "@mui/material/CardContent";
-import Typography from "@mui/material/Typography";
-import Button from "@mui/material/Button";
-import Chip from "@mui/material/Chip";
-import IconButton from "@mui/material/IconButton";
-import Box from "@mui/material/Box";
-import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
-import FavoriteIcon from "@mui/icons-material/Favorite";
+import { Card, CardContent } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Heart } from "lucide-react";
 
 export interface AnimalProps {
   id: number;
@@ -43,90 +36,46 @@ const AnimalCard = ({ animal }: { animal: AnimalProps }) => {
   };
 
   return (
-    <Card 
-      sx={{ 
-        borderRadius: 2, 
-        overflow: "hidden", 
-        boxShadow: 3,
-        transition: "transform 0.2s",
-        "&:hover": {
-          transform: "scale(1.03)"
-        }
-      }}
-    >
-      <Box sx={{ position: "relative" }}>
-        <CardMedia
-          component="img"
-          height="192"
-          image={imageError ? getDefaultImage() : animal.image}
+    <Card className="overflow-hidden shadow-lg transition-transform duration-200 hover:scale-[1.03]">
+      <div className="relative">
+        <img 
+          src={imageError ? getDefaultImage() : animal.image}
           alt={animal.name}
           onError={() => setImageError(true)}
-          sx={{ objectFit: "cover" }}
+          className="h-48 w-full object-cover"
         />
-        <IconButton
+        <button
           onClick={toggleLike}
-          sx={{
-            position: "absolute",
-            top: 8,
-            right: 8,
-            backgroundColor: "rgba(255, 255, 255, 0.8)",
-            "&:hover": {
-              backgroundColor: "rgba(255, 255, 255, 1)",
-            },
-          }}
-          size="small"
+          className="absolute right-2 top-2 rounded-full bg-white/80 p-1.5 hover:bg-white"
         >
-          {liked ? (
-            <FavoriteIcon sx={{ color: "red" }} />
-          ) : (
-            <FavoriteBorderIcon sx={{ color: "gray" }} />
-          )}
-        </IconButton>
-      </Box>
-      <CardContent>
-        <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", mb: 1 }}>
-          <Typography variant="h6" component="h3">{animal.name}</Typography>
-          <Chip 
-            label={animal.type}
-            size="small"
-            sx={{ 
-              backgroundColor: "rgba(255, 152, 0, 0.1)",
-              color: "orange",
-              fontWeight: 500
-            }}
+          <Heart
+            size={18}
+            className={liked ? "fill-red-500 text-red-500" : "text-gray-500"}
           />
-        </Box>
-        <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1, mb: 2 }}>
-          <Chip 
-            label={animal.age}
-            size="small"
-            variant="outlined"
-            sx={{ backgroundColor: "rgba(0, 0, 0, 0.05)" }}
-          />
-          <Chip 
-            label={animal.gender}
-            size="small"
-            variant="outlined"
-            sx={{ backgroundColor: "rgba(0, 0, 0, 0.05)" }}
-          />
-          <Chip 
-            label={animal.size}
-            size="small"
-            variant="outlined"
-            sx={{ backgroundColor: "rgba(0, 0, 0, 0.05)" }}
-          />
-        </Box>
-        <Link to={`/animal/${animal.id}`} style={{ textDecoration: "none" }}>
-          <Button 
-            variant="contained" 
-            fullWidth
-            sx={{ 
-              backgroundColor: "#f97316", 
-              "&:hover": {
-                backgroundColor: "#ea580c"
-              }
-            }}
-          >
+        </button>
+      </div>
+      <CardContent className="p-4">
+        <div className="mb-1 flex items-center justify-between">
+          <h3 className="text-lg font-semibold">{animal.name}</h3>
+          <Badge variant="outline" className="bg-amber-50 text-amber-700">
+            {animal.type}
+          </Badge>
+        </div>
+        
+        <div className="mb-4 flex flex-wrap gap-1">
+          <Badge variant="secondary" className="bg-gray-100">
+            {animal.age}
+          </Badge>
+          <Badge variant="secondary" className="bg-gray-100">
+            {animal.gender}
+          </Badge>
+          <Badge variant="secondary" className="bg-gray-100">
+            {animal.size}
+          </Badge>
+        </div>
+        
+        <Link to={`/animal/${animal.id}`} className="block">
+          <Button className="w-full bg-orange-500 hover:bg-orange-600">
             Conhecer
           </Button>
         </Link>
