@@ -16,7 +16,7 @@ const Hero = () => {
             </p>
             
             <div className="mt-8 flex gap-4">
-              <Button size="lg" className="px-6 text-lg bg-gray-950 hover:bg-gray-800">
+              <Button size="lg" className="px-6 text-lg bg-orange-600 hover:bg-orange-500">
                 Adote Agora
               </Button>
               <Button variant="outline" size="lg" className="border-orange-500 px-6 text-lg text-orange-500 hover:border-orange-600 hover:text-orange-600">
