@@ -1,15 +1,9 @@
-
 import React from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import HeroStats from "./HeroStats";
-
 const Hero = () => {
-  return (
-    <section 
-      id="home" 
-      className="bg-gradient-to-b from-white to-orange-50 py-10 md:py-16"
-    >
+  return <section id="home" className="bg-gradient-to-b from-white to-orange-50 py-10 md:py-16">
       <div className="container mx-auto px-4">
         <div className="grid items-center gap-8 md:grid-cols-2">
           <div className="mb-6">
@@ -22,17 +16,10 @@ const Hero = () => {
             </p>
             
             <div className="mt-8 flex gap-4">
-              <Button 
-                size="lg" 
-                className="bg-orange-500 px-6 text-lg hover:bg-orange-600"
-              >
+              <Button size="lg" className="px-6 text-lg bg-gray-950 hover:bg-gray-800">
                 Adote Agora
               </Button>
-              <Button 
-                variant="outline" 
-                size="lg" 
-                className="border-orange-500 px-6 text-lg text-orange-500 hover:border-orange-600 hover:text-orange-600"
-              >
+              <Button variant="outline" size="lg" className="border-orange-500 px-6 text-lg text-orange-500 hover:border-orange-600 hover:text-orange-600">
                 Saiba Mais
               </Button>
             </div>
@@ -41,11 +28,7 @@ const Hero = () => {
           <div className="relative">
             <div className="absolute -left-6 -top-6 h-[18rem] w-[18rem] rounded-full bg-orange-500 opacity-10 md:h-[24rem] md:w-[24rem]" />
             
-            <img
-              src="https://source.unsplash.com/photo-1582562124811-c09040d0a901"
-              alt="Kitten looking for home"
-              className="relative z-10 w-full rounded-2xl shadow-md"
-            />
+            <img src="https://source.unsplash.com/photo-1582562124811-c09040d0a901" alt="Kitten looking for home" className="relative z-10 w-full rounded-2xl shadow-md" />
             
             <Card className="absolute -bottom-4 -right-4 z-20 p-4 shadow-lg">
               <h4 className="font-bold text-orange-500">150+ Animais</h4>
@@ -56,8 +39,6 @@ const Hero = () => {
         
         <HeroStats />
       </div>
-    </section>
-  );
+    </section>;
 };
-
 export default Hero;
