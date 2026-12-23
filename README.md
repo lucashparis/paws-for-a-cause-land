@@ -1,73 +1,58 @@
-# Welcome to your Lovable project
+# Paws for a Cause
 
-## Project info
+Layout proof of concept for an animal adoption website (interface in Brazilian Portuguese).
 
-**URL**: https://lovable.dev/projects/21928883-8b12-48e5-887c-6a47f3d9eb84
+![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
 
-## How can I edit this code?
+This repository is a visual reference in case the idea is picked up again. It is **not a production application**: there is no backend, all data is fictitious and nothing is persisted.
 
-There are several ways of editing your application.
+## Features
 
-**Use Lovable**
+- Landing page with hero, impact numbers, supporters and footer
+- Animal list with search by name, filters and "load more"
+- Animal detail page with an adoption contact modal
+- Admin screens for animals, heroes (adopters) and supporters, kept in memory only
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/21928883-8b12-48e5-887c-6a47f3d9eb84) and start prompting.
+The admin area is a mock. Any e-mail with the password `admin123` gets in, and the check runs entirely in the browser.
 
-Changes made via Lovable will be committed automatically to this repo.
+## Stack
 
-**Use your preferred IDE**
+React 18, TypeScript, Vite 5, Tailwind CSS 3, shadcn/ui (Radix), React Router 6, React Hook Form and Zod.
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+## How it works
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+A single-page app with client-side routing (`src/App.tsx`). The public pages are `/` and `/animal/:id`; both read the sample list in `src/data/animals.ts`. The admin pages live under `/admin` and keep their own sample data in component state, so changes there do not show on the public site and are lost on reload.
 
-Follow these steps:
+## Structure
+
+```
+src/
+  components/   page sections, admin forms and shadcn/ui primitives
+  data/         sample animals
+  pages/        public and admin routes
+  hooks/, lib/  helpers
+```
+
+## Running locally
+
+Requires Node.js 20 or newer. No environment variables.
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+npm ci
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+The app runs on http://localhost:8080.
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+## Checks
 
-**Use GitHub Codespaces**
+```sh
+npm run build
+npm run lint
+```
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+There are no automated tests. `npm run lint` currently reports known errors, and `npm audit` reports vulnerabilities because dependency versions are intentionally frozen. Update them before using any of this in production.
 
-## What technologies are used for this project?
+## License
 
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/21928883-8b12-48e5-887c-6a47f3d9eb84) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes it is!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+[MIT](LICENSE) for the code. Photos are loaded from [Unsplash](https://unsplash.com/license) and placeholders from placehold.co; they are not covered by this license.
