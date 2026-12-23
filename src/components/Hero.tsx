@@ -1,15 +1,9 @@
-
 import React from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import HeroStats from "./HeroStats";
-
 const Hero = () => {
-  return (
-    <section 
-      id="home" 
-      className="bg-gradient-to-b from-white to-orange-50 py-10 md:py-16"
-    >
+  return <section id="home" className="bg-gradient-to-b from-white to-orange-50 py-10 md:py-16">
       <div className="container mx-auto px-4">
         <div className="grid items-center gap-8 md:grid-cols-2">
           <div className="mb-6">
@@ -22,17 +16,10 @@ const Hero = () => {
             </p>
             
             <div className="mt-8 flex gap-4">
-              <Button 
-                size="lg" 
-                className="bg-orange-500 px-6 text-lg hover:bg-orange-600"
-              >
+              <Button size="lg" className="px-6 text-lg bg-orange-600 hover:bg-orange-500">
                 Adote Agora
               </Button>
-              <Button 
-                variant="outline" 
-                size="lg" 
-                className="border-orange-500 px-6 text-lg text-orange-500 hover:border-orange-600 hover:text-orange-600"
-              >
+              <Button variant="outline" size="lg" className="border-orange-500 px-6 text-lg text-orange-500 hover:border-orange-600 hover:text-orange-600">
                 Saiba Mais
               </Button>
             </div>
@@ -56,8 +43,6 @@ const Hero = () => {
         
         <HeroStats />
       </div>
-    </section>
-  );
+    </section>;
 };
-
 export default Hero;
