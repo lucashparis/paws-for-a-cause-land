@@ -42,9 +42,9 @@ const Hero = () => {
             <div className="absolute -left-6 -top-6 h-[18rem] w-[18rem] rounded-full bg-orange-500 opacity-10 md:h-[24rem] md:w-[24rem]" />
             
             <img
-              src="https://images.unsplash.com/photo-1582562124811-c09040d0a901?auto=format&fit=crop&w=1200&q=75"
-              alt="Kitten looking for home"
-              className="relative z-10 w-full rounded-2xl shadow-md"
+              src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=1200&q=75"
+              alt="Gato à espera de um lar"
+              className="relative z-10 aspect-[4/3] w-full rounded-2xl object-cover shadow-md"
             />
             
             <Card className="absolute -bottom-4 -right-4 z-20 p-4 shadow-lg">
