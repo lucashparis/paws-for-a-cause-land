@@ -10,7 +10,7 @@ export const animalsData: ExtendedAnimalProps[] = [
     gender: "Fêmea",
     size: "Pequeno",
     image: "https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&w=1200&q=75",
-    breed: "Siamês",
+    breed: "Sem raça definida",
     city: "São Paulo",
     state: "SP",
     neutered: true,
