@@ -7,56 +7,8 @@ import { Card, CardContent } from "@/components/ui/card";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { ExtendedAnimalProps } from "@/components/admin/AnimalForm";
+import { animalsData } from "@/data/animals";
 import AdoptionContactModal from "@/components/AdoptionContactModal";
-
-// Dados de exemplo para simular uma API
-const animalsData: ExtendedAnimalProps[] = [
-  { 
-    id: 1, 
-    name: 'Thor', 
-    type: 'Cachorro', 
-    age: '2 anos', 
-    gender: 'Macho', 
-    size: 'Grande', 
-    image: 'https://images.unsplash.com/photo-1543466835-00a7907e9de1', 
-    breed: 'Labrador', 
-    city: 'São Paulo',
-    state: 'SP',
-    neutered: true,
-    adopted: false,
-    history: 'Thor foi resgatado de uma situação de abandono e está procurando um novo lar. É um cachorro muito dócil e brincalhão, adora passear e brincar com bolas. Se adapta bem com outros animais e é ótimo com crianças.'
-  },
-  { 
-    id: 2, 
-    name: 'Luna', 
-    type: 'Gato', 
-    age: '1 ano', 
-    gender: 'Fêmea', 
-    size: 'Médio', 
-    image: 'https://images.unsplash.com/photo-1592194996308-7b43878e84a6', 
-    breed: 'Siamês',
-    city: 'Rio de Janeiro',
-    state: 'RJ',
-    neutered: false,
-    adopted: false,
-    history: 'Luna é uma gatinha muito dócil e carinhosa. Foi encontrada abandonada ainda filhote e agora está pronta para encontrar uma família que a ame. Adora brincar com bolinhas e dormir em lugares quentinhos.'
-  },
-  { 
-    id: 3, 
-    name: 'Bob', 
-    type: 'Cachorro', 
-    age: '3 anos', 
-    gender: 'Macho', 
-    size: 'Pequeno', 
-    image: 'https://images.unsplash.com/photo-1517423440428-a5a00ad493e8', 
-    breed: 'Poodle',
-    city: 'Belo Horizonte',
-    state: 'MG',
-    neutered: true,
-    adopted: false,
-    history: 'Bob é um cachorrinho muito brincalhão e cheio de energia. Ele adora correr no parque e brincar de pegar a bolinha. É muito sociável com outros cães e com pessoas.'
-  },
-];
 
 const AnimalDetail = () => {
   const { id } = useParams<{ id: string }>();

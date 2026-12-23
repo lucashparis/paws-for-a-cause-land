@@ -20,13 +20,13 @@ const AdoptionContactModal = ({
   onOpenChange,
   animalName,
 }: AdoptionContactModalProps) => {
-  const phoneNumber = "(11) 98765-4321";
+  const phoneNumber = "(11) 90000-0000";
   const email = "contato@patinhas.org";
 
   // Formata o número para link do WhatsApp
   const whatsappNumber = phoneNumber.replace(/\D/g, "");
   const whatsappMessage = `Olá! Gostaria de adotar o animal ${animalName}.`;
-  const whatsappLink = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
+  const whatsappLink = `https://wa.me/55${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>

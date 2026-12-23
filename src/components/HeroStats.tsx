@@ -10,7 +10,7 @@ interface StatItemProps {
 const StatItem = ({ value, label }: StatItemProps) => (
   <Card className="shadow-sm">
     <CardContent className="p-4 text-center">
-      <h3 className="text-3xl font-bold text-orange-500">{value}</h3>
+      <p className="text-3xl font-bold text-orange-500">{value}</p>
       <p className="mt-1 text-gray-600">{label}</p>
     </CardContent>
   </Card>

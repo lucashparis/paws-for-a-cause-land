@@ -27,11 +27,11 @@ const AnimalCard = ({ animal }: { animal: AnimalProps }) => {
   // Default images by animal type
   const getDefaultImage = () => {
     if (animal.type.toLowerCase() === "gato") {
-      return "https://source.unsplash.com/photo-1573865526739-10659fec78a5";
+      return "https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&w=600&q=75";
     } else if (animal.type.toLowerCase() === "cachorro") {
-      return "https://source.unsplash.com/photo-1583512603805-3cc6b41f3edb";
+      return "https://images.unsplash.com/photo-1583512603805-3cc6b41f3edb?auto=format&fit=crop&w=600&q=75";
     } else {
-      return "https://source.unsplash.com/photo-1517022812141-23620dba5c23";
+      return "https://images.unsplash.com/photo-1517022812141-23620dba5c23?auto=format&fit=crop&w=600&q=75";
     }
   };
 
@@ -39,13 +39,15 @@ const AnimalCard = ({ animal }: { animal: AnimalProps }) => {
     <Card className="overflow-hidden shadow-lg transition-transform duration-200 hover:scale-[1.03]">
       <div className="relative">
         <img 
-          src={imageError ? getDefaultImage() : animal.image}
+          src={imageError ? getDefaultImage() : animal.image.replace("w=1200", "w=600")}
           alt={animal.name}
           onError={() => setImageError(true)}
           className="h-48 w-full object-cover"
         />
         <button
           onClick={toggleLike}
+          aria-label={`Favoritar ${animal.name}`}
+          aria-pressed={liked}
           className="absolute right-2 top-2 rounded-full bg-white/80 p-1.5 hover:bg-white"
         >
           <Heart
